@@ -13,7 +13,7 @@
       --text-main: #191d1c;
       --text-muted: #535d5a;
       --academic-forest: #16332a;
-      --academic-sand: #967d51;
+      --academic-sand: #735c36; /* 已調深以符合 WCAG 4.5:1 無障礙對比度 */
       --border-subtle: #e5e8e5;
       --font-serif: "Noto Serif TC", "Source Han Serif TC", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif;
@@ -112,9 +112,7 @@
       margin-bottom: 2rem;
     }
 
-    /* =========================================
-       Hero Carousel / Slider 輪播橫幅樣式
-       ========================================= */
+    /* Hero Carousel / Slider 輪播橫幅樣式 */
     .carousel-container {
       position: relative;
       width: 100%;
@@ -145,7 +143,7 @@
       position: absolute;
       bottom: 20px;
       left: 20px;
-      background: rgba(22, 51, 42, 0.85);
+      background: rgba(22, 51, 42, 0.88);
       color: #ffffff;
       padding: 0.5rem 1.2rem;
       font-size: 0.9rem;
@@ -284,6 +282,8 @@
       background: var(--academic-forest);
       color: #fff;
       font-size: 0.95rem;
+      border-radius: 2px;
+      transition: background 0.2s;
     }
     .btn-solid:hover { background: var(--academic-sand); }
 
@@ -301,9 +301,34 @@
       gap: 2rem;
     }
 
+    /* 手機版 RWD 調整 */
     @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .hero { padding: 3rem 0 2rem; }
+      .hero h1 { font-size: 1.85rem; }
       .carousel-container { height: 300px; }
-      .hero h1 { font-size: 1.9rem; }
+      .carousel-caption {
+        bottom: 40px;
+        left: 12px;
+        right: 12px;
+        font-size: 0.82rem;
+        padding: 0.4rem 0.8rem;
+        text-align: center;
+      }
+      .carousel-dots {
+        bottom: 12px;
+        right: 50%;
+        transform: translateX(50%);
+      }
+      section { padding: 3rem 0; }
     }
   </style>
 </head>
@@ -313,22 +338,22 @@
   <header>
     <div class="container nav-container">
       <a href="index.html" class="brand-title">慈濟大學 經營管理學系</a>
-      <nav>
+      <nav aria-label="主導覽列">
         <ul>
           <li><a href="index.html" class="current">系所簡介首頁</a></li>
           <li><a href="#goals">教育目標</a></li>
           <li><a href="#facilities">專業空間</a></li>
-          <li><a href="studentworks.html" class="nav-btn-highlight">學生專題作品 →</a></li>
+          <li><a href="studentwork.html" class="nav-btn-highlight">學生專題作品 →</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero 主視覺區（已替換為三張照片的 Hero Carousel 輪播橫幅） -->
+    <!-- Hero 主視覺區 -->
     <section class="hero">
       <div class="container">
-        <div class="hero-meta">Department Introduction & Philosophy</div>
+        <div class="hero-meta">Department Introduction &amp; Philosophy</div>
         <h1>培育具人文涵養、創新思維<br>與全球視野的卓越商管人才</h1>
         <p class="hero-desc">
           慈濟大學經營管理學系著重理論與產業實踐的深度融合，結合翻轉個案討論、智慧科技商務模擬與地方創生，落實企業社會責任（CSR）與專業職場倫理。
@@ -336,19 +361,16 @@
         
         <!-- Hero Carousel 輪播容器 -->
         <div class="carousel-container" id="heroCarousel">
-          <!-- 第 1 張：building.jpg -->
           <div class="carousel-slide active">
             <img src="graph/building.jpg" alt="慈濟大學知心樓教學大樓">
             <div class="carousel-caption">知心樓教學大樓 — 專業商管教育基地</div>
           </div>
 
-          <!-- 第 2 張：walk.jpg -->
           <div class="carousel-slide">
             <img src="graph/walk.jpg" alt="校園綠意長廊與人文氛圍">
             <div class="carousel-caption">人文與自然交融的校園學習環境</div>
           </div>
 
-          <!-- 第 3 張：school.jpg -->
           <div class="carousel-slide">
             <img src="graph/school.jpg" alt="背山面海的介仁校區全景">
             <div class="carousel-caption">背山面海的清幽學府 — 介仁校區全景</div>
@@ -360,9 +382,9 @@
 
           <!-- 底部圓點指示器 -->
           <div class="carousel-dots">
-            <span class="dot active" onclick="currentSlide(0)"></span>
-            <span class="dot" onclick="currentSlide(1)"></span>
-            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot active" onclick="currentSlide(0)" aria-label="第 1 張圖片"></span>
+            <span class="dot" onclick="currentSlide(1)" aria-label="第 2 張圖片"></span>
+            <span class="dot" onclick="currentSlide(2)" aria-label="第 3 張圖片"></span>
           </div>
         </div>
       </div>
@@ -418,7 +440,7 @@
         <div class="works-cta">
           <h3>深入了解學生的實務專題作品</h3>
           <p>前往作品專區，閱讀學長姐完整的企劃成果與專案展示。</p>
-          <a href="studentworks.html" class="btn-solid">前往學生專題作品頁 (studentworks.html) →</a>
+          <a href="studentwork.html" class="btn-solid">前往學生專題作品頁 (studentwork.html) →</a>
         </div>
       </div>
     </section>
@@ -469,7 +491,7 @@
     function startAutoPlay() {
       autoPlayTimer = setInterval(() => {
         showSlide(slideIndex + 1);
-      }, 4000); // 每 4 秒自動切換下一張
+      }, 4000);
     }
 
     function resetTimer() {
@@ -477,7 +499,6 @@
       startAutoPlay();
     }
 
-    // 啟動輪播
     startAutoPlay();
   </script>
 </body>
