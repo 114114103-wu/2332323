@@ -12,7 +12,7 @@
       --text-main: #191d1c;
       --text-muted: #535d5a;
       --academic-forest: #16332a;
-      --academic-sand: #967d51;
+      --academic-sand: #735c36; /* 已調深以符合 WCAG 4.5:1 無障礙對比度 */
       --border-subtle: #e5e8e5;
       --font-serif: "Noto Serif TC", "Source Han Serif TC", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif;
@@ -86,7 +86,7 @@
     .works-section { padding: 4rem 0; }
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 2rem;
       align-items: start;
     }
@@ -122,7 +122,7 @@
     .work-img-contain img {
       width: 100%;
       height: 100%;
-      object-fit: contain; /* 關鍵：完整顯示整張圖、不被任何裁切 */
+      object-fit: contain; /* 完整顯示整張圖、不裁切且不變形 */
     }
 
     .work-body {
@@ -164,6 +164,27 @@
       font-size: 0.85rem;
       color: var(--text-muted);
     }
+
+    /* 手機版 RWD 調整 */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .page-head { padding: 3rem 0 2rem; }
+      .page-title { font-size: 1.8rem; }
+      .works-section { padding: 2.5rem 0; }
+      .works-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .work-img-contain { height: 300px; }
+    }
   </style>
 </head>
 <body>
@@ -171,10 +192,10 @@
   <header>
     <div class="container nav-container">
       <a href="index.html" class="brand-title">慈濟大學 經營管理學系</a>
-      <nav>
+      <nav aria-label="主導覽列">
         <ul>
           <li><a href="index.html">← 返回系所首頁</a></li>
-          <li><a href="studentworks.html" class="current">學生專題作品</a></li>
+          <li><a href="studentwork.html" class="current">學生專題作品</a></li>
         </ul>
       </nav>
     </div>
